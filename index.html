@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- =========================================================
+       1. CONFIGURACIÓN GENERAL DE LA PÁGINA
+       ========================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100906">
+  <title>Patita • 50 años</title>
+
+  <!-- =========================================================
+       2. ESTILOS CSS
+       Aquí se controla la apariencia, colores, tamaños y efectos.
+       ========================================================= -->
+  <style>
+    /* 2.1. Fuentes y variables de colores */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --gold: #f7d77c;
+      --cream: #fff4d7;
+      --background: #100906;
+    }
+
+    /* 2.2. Configuración general */
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--background);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: radial-gradient(ellipse at 50% 30%, #542a13 0, #211109 45%, #090605 100%);
+    }
+
+    /* Textura decorativa del fondo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: linear-gradient(45deg, transparent 48%, #d9a441 49%, transparent 50%);
+      background-size: 42px 42px;
+      z-index: 0;
+    }
+
+    /* 2.3. Lluvia de monedas */
+    #coinRain {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .coin {
+      position: absolute;
+      top: -55px;
+      color: #f8d36c;
+      text-shadow: 0 2px 8px #9a5a0b;
+      font-size: clamp(17px, 3vw, 30px);
+      animation: fall linear infinite;
+      opacity: .82;
+      filter: drop-shadow(0 2px 4px #000);
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(780deg);
+      }
+    }
+
+    /* 2.4. Contenedor principal y paneles */
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 14px;
+    }
+
+    .panel {
+      width: min(100%, 760px);
+      text-align: center;
+      padding: clamp(18px, 4vw, 38px);
+      border: 1px solid #f7d77c88;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(51,27,14,.95), rgba(17,10,7,.97));
+      box-shadow: 0 0 0 5px #b77a2217, 0 25px 80px #000b;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid #f7d77c2e;
+      border-radius: 21px;
+      pointer-events: none;
+    }
+
+    /* 2.5. Títulos y textos */
+    .kicker {
+      font-family: Cinzel, serif;
+      color: var(--gold);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: clamp(10px, 2vw, 13px);
+      margin: 4px 0 10px;
+    }
+
+    h1, h2 {
+      font-family: Cinzel, serif;
+      color: var(--gold);
+      text-shadow: 0 3px 18px #c17b1b55;
+    }
+
+    h1 {
+      font-size: clamp(25px, 5vw, 43px);
+      line-height: 1.12;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: #f8e8c4;
+      margin: 0 auto 18px;
+      max-width: 490px;
+      font-size: clamp(13px, 2.4vw, 16px);
+    }
+
+    /* 2.6. Ruleta y bolita */
+    .wheel-wrap {
+      width: min(82vw, 440px);
+      aspect-ratio: 1;
+      margin: 12px auto 20px;
+      position: relative;
+      filter: drop-shadow(0 16px 20px #0009);
+      isolation: isolate;
+    }
+
+    .wheel-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: rotate(0deg);
+      will-change: transform;
+    }
+
+    .ball-track {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ball {
+      position: absolute;
+      width: clamp(12px, 3vw, 18px);
+      height: clamp(12px, 3vw, 18px);
+      left: 50%;
+      top: 17.2%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 30% 25%, #fff 0, #fff9e7 25%, #c9c4b6 67%, #6d6658 100%);
+      box-shadow: 0 2px 9px #000b, 0 0 8px #fff9;
+      will-change: left, top;
+    }
+
+    /* 2.7. Botones */
+    button, .btn {
+      border: 1px solid #ffe7a5;
+      border-radius: 999px;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #f8df91, #bd802a 55%, #8b4d13);
+      color: #281507;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .04em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 7px 20px #0007;
+      cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+
+    button:hover, .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    button:disabled {
+      opacity: .65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #d6bd8d;
+      margin: 13px 0 0;
+    }
+
+    
+
+    /* 2.8. Pantalla de celebración Jackpot */
+    #celebration {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(circle, #754516ed, #100906f5);
+      padding: 20px;
+    }
+
+    #celebration.show {
+      display: grid;
+      animation: fade .45s ease;
+    }
+
+    #celebration h2 {
+      font-size: clamp(38px, 9vw, 76px);
+      margin: 0 0 8px;
+    }
+
+    #celebration p {
+      font-family: Cinzel, serif;
+      font-size: clamp(16px, 4vw, 24px);
+      color: #fff0c6;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .jackpot {
+      animation: jackpot .65s ease-in-out infinite alternate;
+    }
+
+    @keyframes jackpot {
+      to {
+        transform: scale(1.08) rotate(-2deg);
+        filter: brightness(1.35);
+      }
+    }
+
+    /* 2.9. Invitación: aparece después del Jackpot */
+    #invite { display: none; }
+
+    #invite.show {
+      display: block;
+      animation: rise .9s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(25px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .big50 {
+      font-family: Cinzel, serif;
+      font-size: clamp(76px, 18vw, 130px);
+      font-weight: 800;
+      line-height: .95;
+      color: #f6d477;
+      text-shadow: 0 5px 0 #8c4c12, 0 12px 28px #000;
+      margin: 10px 0;
+    }
+
+    .invite-title {
+      font-family: Cinzel, serif;
+      font-size: clamp(22px, 5vw, 38px);
+      line-height: 1.3;
+      margin: 12px auto;
+      color: #fff1c9;
+      max-width: 600px;
+    }
+
+    .gold-rule {
+      width: 110px;
+      height: 2px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* 2.10. Fecha, lugar y cuenta regresiva */
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px auto;
+      max-width: 550px;
+    }
+
+    .detail {
+      border: 1px solid #c28b3d88;
+      background: #160e09aa;
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+
+    .detail .symbol { font-size: 23px; }
+
+    .detail strong {
+      display: block;
+      color: var(--gold);
+      font-family: Cinzel, serif;
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .detail span {
+      font-size: 13px;
+      color: #fff0d1;
+      line-height: 1.45;
+    }
+
+    .count-label {
+      font-family: Cinzel, serif;
+      color: var(--gold);
+      letter-spacing: .13em;
+      font-size: 12px;
+      margin: 22px 0 10px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timebox {
+      min-width: 65px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #3a2010, #170e09);
+      border: 1px solid #b98437;
+    }
+
+    .timebox b {
+      display: block;
+      font-family: Cinzel, serif;
+      font-size: clamp(22px, 5vw, 30px);
+      color: #ffdf89;
+    }
+
+    .timebox small {
+      font-size: 9px;
+      letter-spacing: .1em;
+      color: #d6bd8d;
+    }
+
+    /* 2.11. Botones de ubicación y confirmación */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px auto 5px;
+    }
+
+    .actions .btn {
+      min-width: 190px;
+      font-size: 12px;
+      padding: 13px 17px;
+    }
+
+    .waze {
+      background: linear-gradient(135deg, #c9f1ff, #65bfe5);
+      border-color: #d9f7ff;
+      color: #092b3b;
+    }
+
+    .whatsapp {
+      background: linear-gradient(135deg, #b9f5bd, #39a95a);
+      border-color: #d5ffdb;
+      color: #073817;
+    }
+
+    .footer {
+      font-size: 11px;
+      color: #bca47c;
+      margin: 20px 0 0;
+    }
+
+    #replay {
+      margin-top: 12px;
+      background: transparent;
+      color: var(--gold);
+      box-shadow: none;
+      border-color: #c18c43;
+    }
+
+    /* 2.12. Ajustes para teléfonos */
+    @media (max-width: 480px) {
+      main { padding: 12px 9px; }
+      .panel { padding: 23px 15px; border-radius: 22px; }
+      .wheel-wrap { width: min(88vw, 370px); }
+      .details { gap: 8px; }
+      .detail { padding: 11px 7px; }
+      .actions { flex-direction: column; align-items: stretch; padding: 0 8px; }
+      .actions .btn { width: 100%; }
+    }
+
+    /* 2.13. Respeta la preferencia del usuario por menos movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* CONTROL DE MÚSICA */
+
+    .music-control {
+      position: fixed;
+      z-index: 20;
+      top: max(15px, env(safe-area-inset-top));
+      right: 15px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      color: #f0d28e;
+      background: #17131ddd;
+      border: 1px solid #e7c77b88;
+      border-radius: 30px;
+      font: 11px Arial, sans-serif;
+      letter-spacing: .08em;
+      cursor: pointer;
+    }
+
+    .music-control.visible {
+      display: flex;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- REPRODUCTOR MP3 -->
+<audio id="backgroundMusic" preload="auto" loop>
+  <source src="The Godfather Music BEST VERSION !!!.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicControl">
+  <span id="musicIcon">♫</span>
+  <span id="musicText">Pausar música</span>
+</button>
+  <!-- =========================================================
+       3. ESTRUCTURA HTML
+       Lo que aparece en pantalla está definido en esta sección.
+       ========================================================= -->
+
+  <!-- Contenedor donde JavaScript crea las monedas que caen -->
+  <div id="coinRain" aria-hidden="true"></div>
+
+  <main>
+    <!-- 3.1. Primera pantalla: ruleta -->
+    <section class="panel" id="start">
+      <div class="kicker">Una noche de suerte · Una celebración especial</div>
+      <h1>¡Haz girar la suerte!</h1>
+      <p class="subtitle">
+        Presiona la ruleta y deja que la fortuna te lleve hasta una sorpresa especial.
+      </p>
+
+      <!-- Canvas: JavaScript dibuja aquí la ruleta completa -->
+      <div class="wheel-wrap">
+        <canvas
+          class="wheel-canvas"
+          id="wheel"
+          aria-label="Ruleta de casino con casillas rojas, negras y una casilla verde con el número 50">
+        </canvas>
+
+        <!-- La bolita se mueve por encima del Canvas -->
+        <div class="ball-track">
+          <span class="ball" id="ball"></span>
+        </div>
+      </div>
+
+      <button id="spinBtn" type="button">🎲 GIRAR LA RULETA</button>
+      <p class="hint" id="hint">La suerte está echada…</p>
+    </section>
+
+    <!-- 3.2. Segunda pantalla: invitación -->
+    <section class="panel" id="invite">
+      <div class="kicker">Jackpot · Una ocasión para celebrar</div>
+      <div class="big50">50</div>
+      <div class="kicker">¡Años de vida, historias y alegría!</div>
+      <div class="gold-rule"></div>
+
+      <p class="invite-title">Patita te invita a su celebración de 50 años</p>
+      <p class="subtitle">
+        Una noche especial merece una celebración inolvidable. ¡Será un gusto compartir contigo!
+      </p>
+
+      <!-- Cuenta regresiva: JavaScript actualiza estos cuatro números -->
+      <div class="count-label">FALTA PARA LA GRAN CELEBRACIÓN</div>
+      <div class="countdown">
+        <div class="timebox"><b id="days">00</b><small>DÍAS</small></div>
+        <div class="timebox"><b id="hours">00</b><small>HORAS</small></div>
+        <div class="timebox"><b id="minutes">00</b><small>MINUTOS</small></div>
+        <div class="timebox"><b id="seconds">00</b><small>SEGUNDOS</small></div>
+      </div>
+
+      <!-- Información del evento -->
+      <div class="details">
+        <div class="detail">
+          <div class="symbol">📅</div>
+          <strong>¿Cuando?</strong>
+          <span>Sábado<br>06 de Febrero de 2027, 6:30 PM</span>
+        </div>
+        <div class="detail">
+          <div class="symbol">📍</div>
+          <strong>¿Donde?</strong>
+          <span>Centro Recreativo<br>de Finanzas Públicas</span>
+        </div>
+      </div>
+
+      <!-- Enlaces externos: mapas, Waze y WhatsApp -->
+      <div class="actions">
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Centro+Recreativo+de+Finanzas+P%C3%BAblicas+Guatemala">
+          📍 VER EN GOOGLE MAPS
+        </a>
+
+        <a
+          class="btn waze"
+          target="_blank"
+          rel="noopener"
+          href="https://www.waze.com/ul?q=Centro%20Recreativo%20de%20Finanzas%20P%C3%BAblicas%2C%20Guatemala&navigate=yes">
+          🚗 IR CON WAZE
+        </a>
+
+        <a
+          class="btn whatsapp"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSfGzArAjabISGGfOPkR5rDbbiWuexJgUtrJdn3TVcer_WxV5Q/viewform?usp=header"
+          target="_blank"
+          rel="noopener">
+          💬 CONFIRMAR MI ASISTENCIA
+        </a>
+      </div>
+
+      <p class="footer">Vístete para una noche de celebración y buena suerte ✨</p>
+      <button id="replay" type="button">↻ Volver a girar la ruleta</button>
+    </section>
+  </main>
+
+  <!-- 3.3. Pantalla superpuesta de celebración -->
+  <div id="celebration" role="status" aria-live="polite">
+    <div class="jackpot">
+      <div style="font-size:clamp(45px,12vw,90px)">🎰 🪙 ✨ 💰</div>
+      <h2>¡JACKPOT!</h2>
+      <p>¡La suerte cayó en el 50!</p>
+      <div style="font-size:clamp(35px,10vw,75px)">🥂 🎉 🃏 🪙</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. JAVASCRIPT
+       Controla el dibujo, las animaciones y el comportamiento.
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       4.1. REFERENCIAS A LOS ELEMENTOS HTML
+       Se guardan para poder modificarlos desde JavaScript.
+       --------------------------------------------------------- */
+    const canvas = document.getElementById('wheel');
+    const ctx = canvas.getContext('2d');
+    const ball = document.getElementById('ball');
+    const spinBtn = document.getElementById('spinBtn');
+
+    const start = document.getElementById('start');
+    const invite = document.getElementById('invite');
+    const celebration = document.getElementById('celebration');
+    const hint = document.getElementById('hint');
+
+    const musicControl = document.getElementById('musicControl');
+    const musicText = document.getElementById('musicText');
+    const musicIcon = document.getElementById('musicIcon');
+    const backgroundMusic = document.getElementById('backgroundMusic');
+
+    /* ---------------------------------------------------------
+   4.1.1. CONTROL DE MÚSICA
+   Reproduce y controla la canción de la invitación.
+   --------------------------------------------------------- */
+
+async function startMusic() {
+  try {
+    await backgroundMusic.play();
+
+    musicText.textContent = "Pausar música";
+    musicIcon.textContent = "♫";
+
+  } catch (error) {
+    musicText.textContent = "Reproducir música";
+    musicIcon.textContent = "♪";
+  }
+}
+
+function stopMusic() {
+  backgroundMusic.pause();
+
+  musicText.textContent = "Reproducir música";
+  musicIcon.textContent = "♪";
+}
+
+musicControl.addEventListener("click", async () => {
+
+  if (!backgroundMusic.paused) {
+    stopMusic();
+  } else {
+    await startMusic();
+  }
+
+});
+
+    /* ---------------------------------------------------------
+       4.2. CONFIGURACIÓN DE LA RULETA
+       El primer elemento es el 50 y queda centrado arriba.
+       Puedes cambiar el orden de los números en este arreglo.
+       --------------------------------------------------------- */
+    const numbers = [
+      50, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13,
+      36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14,
+      31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
+    ];
+
+    /* Números que deben pintarse de rojo; los demás serán negros,
+       excepto el 50, que se pinta de verde. */
+    const reds = new Set([
+      1, 3, 5, 7, 9, 12, 14, 16, 18,
+      19, 21, 23, 25, 27, 30, 32, 34, 36
+    ]);
+
+    let size = 600;
+    let spinning = false;
+
+    /* ---------------------------------------------------------
+       4.3. FUNCIÓN AUXILIAR PARA DIBUJAR RECTÁNGULOS REDONDEADOS
+       Se conserva como utilidad por si se agregan elementos.
+       --------------------------------------------------------- */
+    function roundedRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+    }
+
+    /* ---------------------------------------------------------
+       4.4. DIBUJAR LA RULETA EN CANVAS
+       Todas las piezas de la ruleta se dibujan con instrucciones
+       de Canvas. No se utiliza una imagen como ruleta.
+       --------------------------------------------------------- */
+    function drawWheel() {
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const rect = canvas.getBoundingClientRect();
+
+      size = Math.max(300, Math.round(rect.width * dpr));
+      canvas.width = size;
+      canvas.height = size;
+      ctx.setTransform(size / 600, 0, 0, size / 600, 0, 0);
+
+      const c = ctx;
+      const cx = 300;
+      const cy = 300;
+
+      c.clearRect(0, 0, 600, 600);
+
+      /* Base exterior de madera */
+      const wood = c.createRadialGradient(270, 245, 45, 300, 300, 300);
+      wood.addColorStop(0, '#9a4d17');
+      wood.addColorStop(.55, '#4b1d0b');
+      wood.addColorStop(.82, '#7a3510');
+      wood.addColorStop(1, '#241006');
+
+      c.fillStyle = wood;
+      c.beginPath();
+      c.arc(cx, cy, 294, 0, Math.PI * 2);
+      c.fill();
+
+      /* Aros metálicos exteriores */
+      c.lineWidth = 10;
+      c.strokeStyle = '#e9b64e';
+      c.stroke();
+
+      c.lineWidth = 3;
+      c.strokeStyle = '#fff0a0';
+      c.beginPath();
+      c.arc(cx, cy, 284, 0, Math.PI * 2);
+      c.stroke();
+
+      /* Líneas decorativas de la madera */
+      for (let i = 0; i < 32; i++) {
+        const angle = i * Math.PI * 2 / 32;
+
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(angle);
+        c.strokeStyle = i % 2 ? '#d08b37' : '#2a1008';
+        c.globalAlpha = .45;
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(208, 0);
+        c.lineTo(282, 0);
+        c.stroke();
+        c.restore();
+      }
+
+      /* Pista verde interior */
+      const green = c.createRadialGradient(300, 270, 70, 300, 300, 220);
+      green.addColorStop(0, '#278f43');
+      green.addColorStop(.7, '#075b2b');
+      green.addColorStop(1, '#043b20');
+
+      c.fillStyle = green;
+      c.beginPath();
+      c.arc(300, 300, 222, 0, Math.PI * 2);
+      c.fill();
+
+      c.lineWidth = 8;
+      c.strokeStyle = '#e6b64e';
+      c.stroke();
+
+      c.beginPath();
+      c.arc(300, 300, 170, 0, Math.PI * 2);
+      c.lineWidth = 7;
+      c.strokeStyle = '#f6d77c';
+      c.stroke();
+
+      /* =======================================================
+         CASILLAS NUMERADAS
+         1) Cada casilla se dibuja como un sector anular completo:
+            borde interior + borde exterior + ambos arcos.
+         2) Primero se pintan TODOS los colores.
+         3) Después se escriben TODOS los números encima.
+         El arreglo comienza con 50, por eso esa casilla queda
+         centrada bajo el puntero superior.
+         ======================================================= */
+      const count = numbers.length;
+      const step = (Math.PI * 2) / count;
+      const firstAngle = -Math.PI / 2 - step / 2;
+      const innerRadius = 174;
+      const outerRadius = 220;
+      const numberRadius = 197;
+
+      /* PASO 1: dibujar las casillas completas con su color. */
+      for (let i = 0; i < count; i++) {
+        const a = firstAngle + i * step;
+        const b = a + step;
+        const number = numbers[i];
+
+        // El 50 siempre es verde; los demás usan rojo o negro.
+        const fill = i === 0
+          ? '#087b36'
+          : (reds.has(number) ? '#b51f1c' : '#171d25');
+
+        c.beginPath();
+
+        // Comienza en el borde interior del primer lado.
+        c.moveTo(
+          cx + innerRadius * Math.cos(a),
+          cy + innerRadius * Math.sin(a)
+        );
+
+        // Extiende hasta el borde exterior del mismo lado.
+        c.lineTo(
+          cx + outerRadius * Math.cos(a),
+          cy + outerRadius * Math.sin(a)
+        );
+
+        // Recorre el arco exterior hasta el siguiente lado.
+        c.arc(cx, cy, outerRadius, a, b, false);
+
+        // Regresa desde el borde exterior al borde interior.
+        c.lineTo(
+          cx + innerRadius * Math.cos(b),
+          cy + innerRadius * Math.sin(b)
+        );
+
+        // Cierra siguiendo el arco interior en sentido inverso.
+        c.arc(cx, cy, innerRadius, b, a, true);
+        c.closePath();
+
+        c.fillStyle = fill;
+        c.fill();
+
+        c.lineWidth = 2.2;
+        c.strokeStyle = '#f6d77c';
+        c.stroke();
+      }
+
+
+/* PASO 2: dibujar los números centrados en sus casillas,
+   manteniendo todos los números en posición horizontal. */
+for (let i = 0; i < count; i++) {
+  const a = firstAngle + i * step;
+  const angle = a + step / 2;
+  const number = numbers[i];
+
+  // Calcula la posición exacta del centro de cada casilla.
+  const x = cx + numberRadius * Math.cos(angle);
+  const y = cy + numberRadius * Math.sin(angle);
+
+  c.save();
+
+  c.fillStyle = '#fff4d4';
+  c.font = number === 50
+    ? 'bold 25px Georgia'
+    : 'bold 22px Georgia';
+
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.shadowColor = '#000';
+  c.shadowBlur = 4;
+
+  // El número queda centrado y horizontal.
+  c.fillText(String(number), x, y);
+
+  c.restore();
+}
+
+
+      /* Aros que delimitan por completo la banda numerada. */
+      c.beginPath();
+      c.arc(cx, cy, outerRadius, 0, Math.PI * 2);
+      c.lineWidth = 5;
+      c.strokeStyle = '#f9dc83';
+      c.stroke();
+
+      c.beginPath();
+      c.arc(cx, cy, innerRadius, 0, Math.PI * 2);
+      c.lineWidth = 5;
+      c.strokeStyle = '#f9dc83';
+      c.stroke();
+
+      /* Centro decorativo de la ruleta */
+      const hub = c.createRadialGradient(265, 255, 8, 300, 300, 112);
+      hub.addColorStop(0, '#8e4b16');
+      hub.addColorStop(.6, '#4b210c');
+      hub.addColorStop(1, '#170a05');
+
+      c.fillStyle = hub;
+      c.beginPath();
+      c.arc(300, 300, 112, 0, Math.PI * 2);
+      c.fill();
+
+      c.lineWidth = 7;
+      c.strokeStyle = '#e9b64e';
+      c.stroke();
+
+      /* Anillos y remaches del centro */
+      for (const radius of [83, 73, 22]) {
+        c.beginPath();
+        c.arc(300, 300, radius, 0, Math.PI * 2);
+        c.lineWidth = 3;
+        c.strokeStyle = '#dca342';
+        c.stroke();
+      }
+
+      for (let i = 0; i < 8; i++) {
+        const angle = i * Math.PI / 4;
+        c.fillStyle = '#f5d27a';
+        c.beginPath();
+        c.arc(300 + 91 * Math.cos(angle), 300 + 91 * Math.sin(angle), 5, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      /* Eje central */
+      const knob = c.createRadialGradient(285, 282, 3, 300, 300, 24);
+      knob.addColorStop(0, '#fff2b2');
+      knob.addColorStop(.45, '#e9a82f');
+      knob.addColorStop(1, '#8d4a0d');
+
+      c.fillStyle = knob;
+      c.beginPath();
+      c.arc(300, 300, 23, 0, Math.PI * 2);
+      c.fill();
+
+      c.lineWidth = 2;
+      c.strokeStyle = '#ffdf8a';
+      c.stroke();
+
+      /* Puntero fijo superior: indica dónde queda el 50 */
+      c.fillStyle = '#ffe28a';
+      c.strokeStyle = '#7d3b0b';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(300, 55);
+      c.lineTo(286, 30);
+      c.lineTo(314, 30);
+      c.closePath();
+      c.fill();
+      c.stroke();
+    }
+
+    /* Redibuja la ruleta cuando cambia el tamaño de pantalla */
+    function resizeWheel() {
+      drawWheel();
+    }
+
+    new ResizeObserver(resizeWheel).observe(canvas);
+    window.addEventListener('resize', resizeWheel);
+    drawWheel();
+
+    /* ---------------------------------------------------------
+       4.5. CREAR LA LLUVIA DE MONEDAS
+       Crea monedas decorativas y les asigna posición y velocidad.
+       --------------------------------------------------------- */
+    function createCoins() {
+      const rain = document.getElementById('coinRain');
+
+      const totalCoins = window.matchMedia('(max-width: 480px)').matches ? 8 : 28;
+
+      for (let i = 0; i < totalCoins; i++) {
+        const coin = document.createElement('span');
+
+        coin.className = 'coin';
+        coin.textContent = ['🪙', '💰', '✦'][i % 3];
+        coin.style.left = Math.random() * 100 + '%';
+        coin.style.animationDuration = 7 + Math.random() * 10 + 's';
+        coin.style.animationDelay = -Math.random() * 15 + 's';
+        coin.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+
+        rain.appendChild(coin);
+      }
+    }
+
+    createCoins();
+
+    /* ---------------------------------------------------------
+       4.6. ANIMACIÓN DE GIRO
+       La ruleta gira y la bolita recorre una trayectoria circular.
+       Al terminar, se coloca en el sector verde del 50.
+       --------------------------------------------------------- */
+    function easeOut(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function spin() {
+      /* Evita que se inicie otro giro mientras uno está activo */
+      if (spinning) return;
+
+      spinning = true;
+      spinBtn.disabled = true;
+      hint.textContent = '¡La bolita está girando…!';
+
+      // Inicia la canción al presionar GIRAR LA RULETA.
+      backgroundMusic.currentTime = 0;
+      startMusic();
+
+      const duration = 6200;
+      const begin = performance.now();
+      const wheelTurns = 8;
+      const ballTurns = 11;
+      const ballRadius = 32.8;
+
+      function frame(now) {
+        const t = Math.min(1, (now - begin) / duration);
+        const eased = easeOut(t);
+
+        /* Giro de la rueda */
+        const wheelAngle = wheelTurns * 360 * eased;
+        canvas.style.transform = `rotate(${wheelAngle}deg)`;
+
+        /* Movimiento circular de la bolita */
+        const ballAngle = (-Math.PI / 2) + (ballTurns * 2 * Math.PI * eased);
+        const x = 50 + ballRadius * Math.cos(ballAngle);
+        const y = 50 + ballRadius * Math.sin(ballAngle);
+
+        ball.style.left = x + '%';
+        ball.style.top = y + '%';
+
+        if (t < 1) {
+          requestAnimationFrame(frame);
+          return;
+        }
+
+        /* Coloca visualmente la bolita sobre el 50.
+           El resultado está programado para que siempre sea 50. */
+        canvas.style.transition = 'transform .65s cubic-bezier(.2,.8,.2,1)';
+        canvas.style.transform = 'rotate(0deg)';
+
+        ball.style.transition = 'left .65s ease, top .65s ease';
+        ball.style.left = '50%';
+        ball.style.top = '17.2%';
+
+        /* Después del giro muestra el Jackpot y luego la invitación */
+        setTimeout(() => {
+          celebration.classList.add('show');
+
+          setTimeout(() => {
+            celebration.classList.remove('show');
+            start.style.display = 'none';
+            invite.classList.add('show');
+
+            // Muestra el botón para pausar o reanudar la música.
+            musicControl.classList.add("visible");
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            spinning = false;
+            spinBtn.disabled = false;
+            hint.textContent = 'La suerte está echada…';
+          }, 2800);
+        }, 700);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    /* El botón principal inicia el giro */
+    spinBtn.addEventListener('click', spin);
+
+    /* ---------------------------------------------------------
+       4.7. VOLVER A MOSTRAR LA RULETA
+       Permite regresar desde la invitación y volver a girar.
+       --------------------------------------------------------- */
+    document.getElementById('replay').addEventListener('click', () => {
+      invite.classList.remove('show');
+      start.style.display = 'block';
+
+      canvas.style.transition = 'none';
+      canvas.style.transform = 'rotate(0deg)';
+
+      ball.style.transition = 'none';
+      ball.style.left = '50%';
+      ball.style.top = '17.2%';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ---------------------------------------------------------
+       4.8. CUENTA REGRESIVA
+       Fecha configurada: 30 de enero de 2027 a las 00:00,
+       usando el horario de Guatemala (UTC-6).
+       --------------------------------------------------------- */
+    function updateCountdown() {
+      const targetDate = new Date('2027-02-06T18:30:00-06:00').getTime();
+      const difference = Math.max(0, targetDate - Date.now());
+
+      document.getElementById('days').textContent =
+        String(Math.floor(difference / 86400000)).padStart(2, '0');
+
+      document.getElementById('hours').textContent =
+        String(Math.floor(difference / 3600000) % 24).padStart(2, '0');
+
+      document.getElementById('minutes').textContent =
+        String(Math.floor(difference / 60000) % 60).padStart(2, '0');
+
+      document.getElementById('seconds').textContent =
+        String(Math.floor(difference / 1000) % 60).padStart(2, '0');
+    }
+
+    /* Actualiza el contador inmediatamente y luego cada segundo */
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+  
+</body>
+</html>
