@@ -288,10 +288,7 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
   transition: transform 1.5s cubic-bezier(.2,.75,.25,1);
-  -webkit-transition: -webkit-transform 1.5s cubic-bezier(.2,.75,.25,1);
-  isolation: isolate;
 }
 
 /* Giro hacia el reverso */
@@ -300,7 +297,6 @@
 }
 
 /* Ambas caras de la ficha */
-/* Ambas caras de la ficha */
 .chip-face {
   position: absolute;
   inset: 0;
@@ -308,41 +304,28 @@
   place-items: center;
   border-radius: 50%;
   padding: 12px;
-
-  /* Evita que se vea el contenido de la cara opuesta */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
 
   background:
     repeating-conic-gradient(
       from 0deg,
       #000000 0deg 9deg,
       #000000 9deg 18deg,
-      #000000 18deg 27deg,
-      #d4af37 27deg 36deg
+      #000000 18deg 27deg, /*verde 10452e*/
+      #d4af37 27deg 36deg /*dorado d4af37*/
     );
 
   border: 4px solid #f9df91;
-
   box-shadow:
     0 10px 25px #000b,
     inset 0 0 0 3px #70400f,
     inset 0 0 12px #fff1a8;
 }
 
-/* Cara frontal: número 50 */
-.chip-front {
-  transform: rotateY(0deg) translateZ(1px);
-  -webkit-transform: rotateY(0deg) translateZ(1px);
-}
-
-/* Cara trasera: mensaje */
+/* Cara trasera */
 .chip-back {
-  transform: rotateY(180deg) translateZ(1px);
-  -webkit-transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(180deg);
 }
 
 /* Centro de ambas caras */
@@ -358,13 +341,13 @@
   text-align: center;
 
   background:
-    radial-gradient(circle at 35% 25%, #000000 0, #000000 45%, #000000 100%);
+    radial-gradient(circle at 35% 25%, #000000 0, #000000 45%, #062719 100%);
 
   border: 5px double #f7d77c;
 
   box-shadow:
-    inset 0 0 0 5px #000000,
-    inset 0 0 18px rgba(0, 0, 0, 0.733);
+    inset 0 0 0 5px #17442b,
+    inset 0 0 18px #000b;
 }
 
 /* Anillo decorativo interior */
