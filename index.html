@@ -280,6 +280,7 @@
   aspect-ratio: 1;
   margin: 22px auto 28px;
   perspective: 1000px;
+  -webkit-perspective: 1000px;
 }
 
 /* Elemento que realiza el giro */
@@ -288,12 +289,15 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   transition: transform 1.5s cubic-bezier(.2,.75,.25,1);
+  -webkit-transition: -webkit-transform 1.5s cubic-bezier(.2,.75,.25,1);
 }
 
 /* Giro hacia el reverso */
 .casino-chip.flipped {
   transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
 }
 
 /* Ambas caras de la ficha */
@@ -312,8 +316,8 @@
       from 0deg,
       #000000 0deg 9deg,
       #000000 9deg 18deg,
-      #000000 18deg 27deg, /*verde 10452e*/
-      #d4af37 27deg 36deg /*dorado d4af37*/
+      #000000 18deg 27deg,
+      #d4af37 27deg 36deg
     );
 
   border: 4px solid #f9df91;
@@ -323,9 +327,25 @@
     inset 0 0 12px #fff1a8;
 }
 
-/* Cara trasera */
+/* Frente de la ficha */
+.chip-front {
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+}
+
+/* Reverso de la ficha */
 .chip-back {
   transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* EVITA QUE LAS DOS CARAS SE MUESTREN AL MISMO TIEMPO */
+.casino-chip:not(.flipped) .chip-back {
+  visibility: hidden;
+}
+
+.casino-chip.flipped .chip-front {
+  visibility: hidden;
 }
 
 /* Centro de ambas caras */
