@@ -271,15 +271,140 @@
       to { opacity: 1; transform: none; }
     }
 
-    .big50 {
-      font-family: Cinzel, serif;
-      font-size: clamp(76px, 18vw, 130px);
-      font-weight: 800;
-      line-height: .95;
-      color: #f6d477;
-      text-shadow: 0 5px 0 #8c4c12, 0 12px 28px #000;
-      margin: 10px 0;
-    }
+    
+/* FICHA DE CASINO 50 AÑOS */
+
+/* Perspectiva para conseguir el efecto 3D */
+.chip-scene {
+  width: clamp(180px, 48vw, 245px);
+  aspect-ratio: 1;
+  margin: 22px auto 28px;
+  perspective: 1000px;
+}
+
+/* Elemento que realiza el giro */
+.casino-chip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(.2,.75,.25,1);
+}
+
+/* Giro hacia el reverso */
+.casino-chip.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Ambas caras de la ficha */
+.chip-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  padding: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      #10452e 0deg 9deg,
+      #10452e 9deg 18deg,
+      #10452e 18deg 27deg, /*verde 10452e*/
+      #d4af37 27deg 36deg /*dorado d4af37*/
+    );
+
+  border: 4px solid #f9df91;
+  box-shadow:
+    0 10px 25px #000b,
+    inset 0 0 0 3px #70400f,
+    inset 0 0 12px #fff1a8;
+}
+
+/* Cara trasera */
+.chip-back {
+  transform: rotateY(180deg);
+}
+
+/* Centro de ambas caras */
+.chip-center {
+  position: relative;
+  width: 79%;
+  height: 79%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    radial-gradient(circle at 35% 25%, #286e4b 0, #10452e 45%, #062719 100%);
+
+  border: 5px double #f7d77c;
+
+  box-shadow:
+    inset 0 0 0 5px #17442b,
+    inset 0 0 18px #000b;
+}
+
+/* Anillo decorativo interior */
+.chip-center::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed #e9c46a;
+  border-radius: 50%;
+  opacity: .85;
+  pointer-events: none;
+}
+
+/* Texto pequeño de la ficha */
+.chip-label {
+  color: #f8df9c;
+  font-family: Cinzel, serif;
+  font-size: clamp(8px, 2vw, 11px);
+  font-weight: 700;
+  letter-spacing: .13em;
+  z-index: 1;
+}
+
+/* Número principal */
+.chip-number {
+  font-family: Cinzel, serif;
+  font-size: clamp(65px, 17vw, 100px);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffdf83;
+  text-shadow:
+    0 3px 0 #8c4c12,
+    0 5px 12px #000b;
+  z-index: 1;
+}
+
+/* Texto del reverso */
+.chip-message {
+  position: relative;
+  z-index: 1;
+  color: #ffe6a3;
+  font-family: Cinzel, serif;
+  font-size: clamp(13px, 3.5vw, 19px);
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 12px;
+  margin: 0;
+  text-shadow: 0 2px 5px #000;
+}
+
+@media (max-width: 480px) {
+  .chip-scene {
+    width: 205px;
+    margin: 18px auto 25px;
+  }
+}
+
 
     .invite-title {
       font-family: Cinzel, serif;
@@ -457,7 +582,7 @@
 
   <!-- REPRODUCTOR MP3 -->
 <audio id="backgroundMusic" preload="auto" loop>
-  <source src="Christina Aguilera - Candyman (Official Video) - CAguileraVEVO.mp3" type="audio/mpeg">
+  <source src="Michael Bublé - Feeling Good Lyrics.mp3" type="audio/mpeg">
 </audio>
 
 <button class="music-control" id="musicControl">
@@ -501,10 +626,46 @@
 
     <!-- 3.2. Segunda pantalla: invitación -->
     <section class="panel" id="invite">
-      <div class="kicker">Jackpot · Una ocasión para celebrar</div>
-      <div class="big50">50</div>
-      <div class="kicker">¡Años de vida, historias y alegría!</div>
-      <div class="gold-rule"></div>
+      
+<div class="kicker"></div>
+
+<!-- FICHA DE CASINO CON DOS CARAS -->
+<div class="chip-scene">
+  <div class="casino-chip" id="anniversaryChip">
+
+    <!-- FRENTE DE LA FICHA -->
+    <div class="chip-face chip-front">
+      <div class="chip-center">
+
+        <span class="chip-label"></span>
+
+        <strong class="chip-number">50</strong>
+
+        <span class="chip-label"></span>
+
+      </div>
+    </div>
+
+    <!-- REVERSO DE LA FICHA -->
+    <div class="chip-face chip-back">
+      <div class="chip-center">
+
+        <span class="chip-label"></span>
+
+        <p class="chip-message">
+          50 años de<br>
+          historias y<br>
+          alegrías
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="gold-rule"></div>
+
 
       <p class="invite-title">Patita te invita a su celebración de 50 años</p>
       <p class="subtitle">
@@ -599,6 +760,12 @@
     const musicText = document.getElementById('musicText');
     const musicIcon = document.getElementById('musicIcon');
     const backgroundMusic = document.getElementById('backgroundMusic');
+
+    // Referencia a la ficha de casino.
+    const anniversaryChip = document.getElementById('anniversaryChip');
+
+    // Control del temporizador de giro de la ficha.
+    let chipFlipTimer;
 
     /* ---------------------------------------------------------
    4.1.1. CONTROL DE MÚSICA
@@ -928,7 +1095,7 @@ for (let i = 0; i < count; i++) {
     function createCoins() {
       const rain = document.getElementById('coinRain');
 
-      const totalCoins = window.matchMedia('(max-width: 480px)').matches ? 8 : 28;
+      const totalCoins = window.matchMedia('(max-width: 480px)').matches ? 8 : 1;
 
       for (let i = 0; i < totalCoins; i++) {
         const coin = document.createElement('span');
@@ -1012,6 +1179,15 @@ for (let i = 0; i < count; i++) {
             start.style.display = 'none';
             invite.classList.add('show');
 
+            // La ficha comienza mostrando el número 50.
+            clearInterval(chipFlipTimer);
+
+            anniversaryChip.classList.remove('flipped');
+
+            chipFlipTimer = setInterval(() => {
+              anniversaryChip.classList.toggle('flipped');
+            }, 5000);
+
             // Muestra el botón para pausar o reanudar la música.
             musicControl.classList.add("visible");
 
@@ -1035,6 +1211,9 @@ for (let i = 0; i < count; i++) {
        Permite regresar desde la invitación y volver a girar.
        --------------------------------------------------------- */
     document.getElementById('replay').addEventListener('click', () => {
+    // Reinicia la ficha para la próxima celebración.
+      clearInterval(chipFlipTimer);
+      anniversaryChip.classList.remove('flipped');
       invite.classList.remove('show');
       start.style.display = 'block';
 
