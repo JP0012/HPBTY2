@@ -327,25 +327,49 @@
     inset 0 0 12px #fff1a8;
 }
 
-/* Frente de la ficha */
+/* FRENTE DE LA FICHA */
 .chip-front {
   transform: rotateY(0deg);
   -webkit-transform: rotateY(0deg);
+
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity .75s ease-in-out,
+    visibility 0s linear 0s;
 }
 
-/* Reverso de la ficha */
+/* REVERSO DE LA FICHA */
 .chip-back {
   transform: rotateY(180deg);
   -webkit-transform: rotateY(180deg);
-}
 
-/* EVITA QUE LAS DOS CARAS SE MUESTREN AL MISMO TIEMPO */
-.casino-chip:not(.flipped) .chip-back {
+  opacity: 0;
   visibility: hidden;
+
+  transition:
+    opacity .75s ease-in-out,
+    visibility 0s linear .75s;
 }
 
+/* TRANSICIÓN HACIA EL MENSAJE */
 .casino-chip.flipped .chip-front {
+  opacity: 0;
   visibility: hidden;
+
+  transition:
+    opacity .75s ease-in-out,
+    visibility 0s linear .75s;
+}
+
+.casino-chip.flipped .chip-back {
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity .75s ease-in-out,
+    visibility 0s linear 0s;
 }
 
 /* Centro de ambas caras */
